@@ -67,7 +67,9 @@ One provider layer, one key-resolution path. No route or component ever
 constructs a vendor client.
 
 Everything is built on the **Vercel AI SDK** (`ai` plus `@ai-sdk/anthropic`,
-`@ai-sdk/openai`, `@ai-sdk/google`). The raw vendor SDKs are not dependencies.
+`@ai-sdk/openai`, `@ai-sdk/google`, `@ai-sdk/xai`). Local servers use the OpenAI
+provider's Chat Completions client against a base URL. The raw vendor SDKs are
+not dependencies.
 
 ### Model and key resolution — `lib/ai/assistant/models.ts`
 

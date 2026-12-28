@@ -85,7 +85,7 @@ export function AssistantPanel({
   };
 
   return (
-    <aside className="flex w-80 shrink-0 flex-col border-l bg-muted/30">
+    <aside className="flex h-full min-h-0 w-80 shrink-0 flex-col overflow-hidden border-l bg-muted/30">
       <div className="flex items-center justify-between gap-2 border-b px-3 py-2">
         <div className="flex items-center gap-1.5">
           <Sparkles className="size-3.5 text-primary" />
@@ -174,7 +174,7 @@ export function AssistantPanel({
       ) : (
       <>
 
-          <ScrollArea ref={scrollRootRef} className="flex-1">
+          <ScrollArea ref={scrollRootRef} className="min-h-0 flex-1">
             <div className="space-y-3 p-3">
               {chat.messages.length === 0 && chat.status !== "loading" && (
                 <div className="rounded border bg-background p-3">
@@ -271,7 +271,9 @@ function MessageBubble({ message }: { message: AssistantChatMessage }) {
         </div>
       )}
       {message.text ? (
-        <p className="whitespace-pre-wrap leading-relaxed">{message.text}</p>
+        <p className="max-h-80 overflow-y-auto whitespace-pre-wrap break-words leading-relaxed">
+          {message.text}
+        </p>
       ) : message.streaming ? (
         <p
           className="text-muted-foreground motion-safe:animate-pulse"

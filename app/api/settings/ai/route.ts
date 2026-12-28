@@ -2,8 +2,10 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import {
   ASSISTANT_PROVIDERS,
+  parseLocalBaseUrl,
   parseModelSpec,
 } from "@/lib/ai/assistant/models";
+import { AIAPIError } from "@/lib/ai/errors";
 import {
   MissingEncryptionSecretError,
   encryptApiKey,
@@ -34,8 +36,9 @@ const BodySchema = z.object({
   chatModel: modelSpec.nullable().optional(),
   utilityModel: modelSpec.nullable().optional(),
   autonomy: z.enum(["off", "lite", "editorial", "collaborator"]),
-  // Absent = leave the stored key alone. Empty string = clear it.
+  // Absent = leave the stored value alone. Empty string = clear it.
   apiKey: z.string().max(500).optional(),
+  baseUrl: z.string().max(300).nullable().optional(),
 });
 
 export async function PUT(request: Request) {
@@ -58,7 +61,8 @@ export async function PUT(request: Request) {
       { status: 400 }
     );
   }
-  const { provider, chatModel, utilityModel, autonomy, apiKey } = parsed.data;
+  const { provider, chatModel, utilityModel, autonomy, apiKey, baseUrl } =
+    parsed.data;
 
   const update: Parameters<typeof saveAiSettings>[1] = {
     provider,
@@ -66,6 +70,25 @@ export async function PUT(request: Request) {
     utilityModel: utilityModel || null,
     autonomy,
   };
+
+  if (baseUrl !== undefined) {
+    const trimmed = baseUrl?.trim() ?? "";
+    if (trimmed.length === 0) {
+      update.baseUrl = null;
+    } else {
+      try {
+        update.baseUrl = parseLocalBaseUrl(trimmed);
+      } catch (err) {
+        if (err instanceof AIAPIError) {
+          return NextResponse.json(
+            { error: err.message, code: "invalid_base_url" },
+            { status: 400 }
+          );
+        }
+        throw err;
+      }
+    }
+  }
 
   if (apiKey !== undefined) {
     const trimmed = apiKey.trim();

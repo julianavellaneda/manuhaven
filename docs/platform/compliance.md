@@ -51,5 +51,6 @@ operators and authors are responsible for the rules that apply to them.
 - Manuscripts are processed ephemerally: no logging, no caching, discarded after the
   response.
 - **Never** `console.log`, `logger.info`, or otherwise persist manuscript text.
-- Running the models locally would be the strongest form of this guarantee. It is
-  not supported yet: the provider layer covers Anthropic, OpenAI and Google.
+- A local OpenAI-compatible server (`local`) keeps manuscript text on a machine
+  you choose. Cloud providers are Anthropic, OpenAI, Google, and xAI. Text sent
+  to any of them is still discarded by this app; the provider's own terms apply.

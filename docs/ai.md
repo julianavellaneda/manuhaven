@@ -37,7 +37,8 @@ renders as a link to Settings → AI. Streaming routes resolve the model *before
 opening the stream, so a missing key is a clean status code rather than an
 error inside a half-open SSE connection.
 
-Supported providers: **Anthropic**, **OpenAI**, **Google**. Models are
+Supported providers: **Anthropic**, **OpenAI**, **Google**, **xAI**, and a
+**local** OpenAI-compatible server (Ollama, LM Studio, llama.cpp). Models are
 identified by a `"provider:modelId"` spec, so changing vendor or model is a
 settings edit, never a deploy:
 
@@ -47,9 +48,16 @@ settings edit, never a deploy:
 | `ASSISTANT_UTILITY_MODEL` | `anthropic:claude-haiku-4-5` |
 
 A user who picks a provider but no explicit model gets that provider's
-defaults (`openai:gpt-5.1`, `google:gemini-2.5-pro`, and their smaller
-siblings for utility work) rather than the server's, which may point at a
-different vendor entirely.
+defaults (`openai:gpt-5.1`, `google:gemini-2.5-pro`, `xai:grok-4.7`,
+`local:llama3.1`, and their smaller siblings for utility work) rather than the
+server's, which may point at a different vendor entirely.
+
+xAI uses `XAI_API_KEY`. Local uses `LOCAL_AI_BASE_URL` (for example
+`http://127.0.0.1:11434/v1`) and an optional `LOCAL_AI_API_KEY`. A user can
+also save their own server URL in Settings → AI; that URL is not a secret.
+A local install with no key still runs, and cooldowns do not apply when the
+user pointed at their own server. The model id has to be one that server
+serves — `llama3.1` is only the default.
 
 ### How the key is stored
 

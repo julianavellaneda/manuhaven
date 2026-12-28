@@ -36,6 +36,7 @@ export default async function AiSettingsPage() {
           utilityModel: settings?.utilityModel ?? "",
           autonomy: settings?.autonomy ?? "lite",
           keyHint: settings?.keyHint ?? null,
+          baseUrl: settings?.baseUrl ?? "",
         }}
         encryptionAvailable={encryptionAvailable()}
       />

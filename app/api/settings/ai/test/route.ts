@@ -27,7 +27,7 @@ export async function POST() {
       system: "You are a connection check.",
       user: "Reply with the single word: ok",
       // OpenAI rejects anything under 16, so this is the smallest budget
-      // that works across all three providers.
+      // that works across providers.
       maxTokens: 16,
       maxRetries: 0,
     }));

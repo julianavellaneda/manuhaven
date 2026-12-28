@@ -69,7 +69,7 @@ from them:
 | Validation | zod | 4.x |
 | Hosting | Self-hosted (Docker), or any Next.js host | — |
 | EPUB/PDF Engine | Pandoc + WeasyPrint in a container (`services/converter`) | Verified: epubcheck 5.1 clean |
-| AI Features | Vercel AI SDK 6 — Anthropic, OpenAI, or Google, keyed per user | `ai@6`, `@ai-sdk/*@3` |
+| AI Features | Vercel AI SDK 6 — Anthropic, OpenAI, Google, or xAI, keyed per user, or a local OpenAI-compatible server | `ai@6`, `@ai-sdk/*@3` |
 | Package Manager | **bun** (never npm/npx/yarn — use bunx instead of npx) | — |
 
 ---

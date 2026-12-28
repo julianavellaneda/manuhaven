@@ -14,6 +14,7 @@ const publicColumns = {
   chatModel: userAiSettings.chatModel,
   utilityModel: userAiSettings.utilityModel,
   keyHint: userAiSettings.apiKeyHint,
+  baseUrl: userAiSettings.baseUrl,
   autonomy: userAiSettings.autonomy,
 };
 
@@ -22,6 +23,7 @@ export type AiSettingsView = {
   chatModel: string | null;
   utilityModel: string | null;
   keyHint: string | null;
+  baseUrl: string | null;
   autonomy: string;
 };
 
@@ -44,6 +46,7 @@ export async function getAiSettingsWithCipher(userId: string) {
       chatModel: userAiSettings.chatModel,
       utilityModel: userAiSettings.utilityModel,
       apiKeyCipher: userAiSettings.apiKeyCipher,
+      baseUrl: userAiSettings.baseUrl,
       autonomy: userAiSettings.autonomy,
     })
     .from(userAiSettings)
@@ -64,6 +67,7 @@ export async function saveAiSettings(
     autonomy: string;
     apiKeyCipher?: string | null;
     apiKeyHint?: string | null;
+    baseUrl?: string | null;
   },
 ): Promise<AiSettingsView> {
   const [row] = await getDb()

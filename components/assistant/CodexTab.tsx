@@ -83,7 +83,7 @@ export function CodexTab({
         )}
       </div>
 
-      <ScrollArea className="flex-1">
+      <ScrollArea className="min-h-0 flex-1">
         {storyBible && (
           <div className="space-y-1 p-2">
             <SectionHeader

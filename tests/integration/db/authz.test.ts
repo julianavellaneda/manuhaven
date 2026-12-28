@@ -412,6 +412,7 @@ describe("AI settings", () => {
       chatModel: null,
       utilityModel: null,
       keyHint: "sk-…a",
+      baseUrl: null,
       autonomy: "lite",
     });
     expect(JSON.stringify(view)).not.toContain("cipher-a");

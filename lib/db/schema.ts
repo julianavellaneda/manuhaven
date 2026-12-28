@@ -360,6 +360,8 @@ export const royalties = pgTable(
 // an AES-256-GCM ciphertext from lib/ai/key-crypto.ts; the plaintext key
 // never reaches the database, and the ciphertext never leaves the server-side
 // query layer. api_key_hint is the redacted value the settings UI shows.
+// base_url is the OpenAI-compatible server address for provider "local".
+// It is not a secret, and the settings UI reads it back.
 // ------------------------------------------------------------
 export const userAiSettings = pgTable(
   "user_ai_settings",
@@ -372,13 +374,14 @@ export const userAiSettings = pgTable(
     utilityModel: text("utility_model"),
     apiKeyCipher: text("api_key_cipher"),
     apiKeyHint: text("api_key_hint"),
+    baseUrl: text("base_url"),
     autonomy: text("autonomy").notNull().default("lite"),
     updatedAt: updatedAt(),
   },
   (t) => [
     check(
       "user_ai_settings_provider_check",
-      sql`${t.provider} is null or ${t.provider} in ('anthropic','openai','google')`,
+      sql`${t.provider} is null or ${t.provider} in ('anthropic','openai','google','xai','local')`,
     ),
     check(
       "user_ai_settings_autonomy_check",

@@ -19,6 +19,9 @@ beforeEach(() => {
   vi.stubEnv("ANTHROPIC_API_KEY", "");
   vi.stubEnv("OPENAI_API_KEY", "");
   vi.stubEnv("GOOGLE_GENERATIVE_AI_API_KEY", "");
+  vi.stubEnv("XAI_API_KEY", "");
+  vi.stubEnv("LOCAL_AI_API_KEY", "");
+  vi.stubEnv("LOCAL_AI_BASE_URL", "");
   vi.stubEnv("ASSISTANT_CHAT_MODEL", "");
   vi.stubEnv("ASSISTANT_UTILITY_MODEL", "");
 });
@@ -157,6 +160,63 @@ describe("resolveModelForUser — server key allow-list", () => {
     const resolved = await resolveModelForUser(USER, "chat");
     expect(resolved.keySource).toBe("server");
     expect(resolved.spec).toBe("openai:gpt-5.1");
+  });
+
+  it("uses a saved local server URL without requiring an API key", async () => {
+    settingsRow = {
+      provider: "local",
+      chatModel: "local:qwen2.5",
+      utilityModel: null,
+      apiKeyCipher: null,
+      baseUrl: "http://192.168.70.20:11434/v1",
+      autonomy: "lite",
+    };
+    const resolved = await resolveModelForUser(USER, "chat");
+    expect(resolved.keySource).toBe("user");
+    expect(resolved.spec).toBe("local:qwen2.5");
+  });
+
+  it("falls back to LOCAL_AI_BASE_URL and the local default model", async () => {
+    vi.stubEnv("LOCAL_AI_BASE_URL", "http://127.0.0.1:11434/v1");
+    settingsRow = {
+      provider: "local",
+      chatModel: null,
+      utilityModel: null,
+      apiKeyCipher: null,
+      baseUrl: null,
+      autonomy: "lite",
+    };
+    const resolved = await resolveModelForUser(USER, "chat");
+    expect(resolved.keySource).toBe("server");
+    expect(resolved.spec).toBe("local:llama3.1");
+  });
+
+  it("does not let a saved local model bill an arbitrary id to the server URL", async () => {
+    vi.stubEnv("LOCAL_AI_BASE_URL", "http://127.0.0.1:11434/v1");
+    settingsRow = {
+      provider: "local",
+      chatModel: "local:some-huge-model",
+      utilityModel: null,
+      apiKeyCipher: null,
+      baseUrl: null,
+      autonomy: "lite",
+    };
+    const resolved = await resolveModelForUser(USER, "chat");
+    expect(resolved.keySource).toBe("server");
+    expect(resolved.spec).toBe("local:llama3.1");
+  });
+
+  it("resolves xAI from the user's key", async () => {
+    settingsRow = {
+      provider: "xai",
+      chatModel: null,
+      utilityModel: null,
+      apiKeyCipher: encryptApiKey("xai-user"),
+      autonomy: "lite",
+    };
+    const resolved = await resolveModelForUser(USER, "chat");
+    expect(resolved.keySource).toBe("user");
+    expect(resolved.spec).toBe("xai:grok-4.7");
   });
 
   it("keeps any model when the user pays with their own key", async () => {

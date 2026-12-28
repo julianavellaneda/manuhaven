@@ -129,7 +129,9 @@ never reaches the database. The ciphertext is read only by the model resolver
 (`lib/ai/assistant/models.ts`) and never returned to the browser.
 
 `api_key_hint` is the redacted display value (`sk-ant-…4f2a`) shown in
-Settings. `provider` is `anthropic` \| `openai` \| `google`; `autonomy` is
+Settings. `provider` is `anthropic` \| `openai` \| `google` \| `xai` \| `local`;
+`base_url` is the OpenAI-compatible server address used when `provider` is
+`local` (not a secret). `autonomy` is
 `off` \| `lite` \| `editorial` \| `collaborator`.
 
 ### assistant_conversations / assistant_messages

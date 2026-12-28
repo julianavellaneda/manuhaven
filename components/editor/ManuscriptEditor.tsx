@@ -238,7 +238,7 @@ export function ManuscriptEditor({
           {editorSurface}
         </DistractionFreeShell>
       ) : (
-        <div className="-m-6 flex h-[calc(100vh-3.5rem)] overflow-hidden">
+        <div className="-m-6 flex h-[calc(100vh-3.5rem)] min-h-0 overflow-hidden">
           <ChapterNav
             chapters={chapters.map((c) => ({
               id: c.id,

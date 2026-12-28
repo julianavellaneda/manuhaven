@@ -39,7 +39,7 @@
 | | |
 |---|---|
 | **Write** | Tiptap editor with chapter navigation, drag-and-drop reordering, split/merge, find and replace, writing stats, distraction-free mode, autosave with version history. Imports `.docx` and `.txt`. |
-| **Analyze** | Editorial report, style analysis, continuity checking, and a chat assistant grounded in your actual chapters. Runs on an API key you supply — Anthropic, OpenAI, or Google. |
+| **Analyze** | Editorial report, style analysis, continuity checking, and a chat assistant grounded in your actual chapters. Runs on an API key you supply — Anthropic, OpenAI, Google, or xAI — or on a local OpenAI-compatible server. |
 | **Format & export** | Five genre CSS templates rendered to EPUB 3 and print-ready PDF by a Pandoc + WeasyPrint service. Output validates clean against epubcheck 5.1. |
 | **Track** | Royalty CSV import for KDP, Apple, Kobo, and StreetLib, with per-title revenue charts. |
 | **Bilingual** | Complete English and Mexican Spanish interface, including the editorial AI prompts. |
@@ -111,7 +111,7 @@ sample data.
 | Auth | Better Auth — email/password, magic link, Google |
 | Files | Local volume or any S3-compatible bucket, served only through an authz-checked route |
 | Editor | Tiptap 3 |
-| AI | Vercel AI SDK 6 — Anthropic, OpenAI, or Google, keyed per user |
+| AI | Vercel AI SDK 6 — Anthropic, OpenAI, Google, or xAI, keyed per user, or a local OpenAI-compatible server |
 | Export | Pandoc + WeasyPrint in a container (`services/converter`) |
 | i18n | next-intl, `en` and `es-MX` at exact key parity |
 

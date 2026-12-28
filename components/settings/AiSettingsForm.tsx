@@ -24,6 +24,7 @@ interface InitialSettings {
   autonomy: string;
   /** Redacted display value, e.g. "sk-ant-…4f2a". Null when no key is stored. */
   keyHint: string | null;
+  baseUrl: string;
 }
 
 interface Props {
@@ -48,6 +49,7 @@ export function AiSettingsForm({ initial, encryptionAvailable }: Props) {
   const [utilityModel, setUtilityModel] = useState(initial.utilityModel);
   const [autonomy, setAutonomy] = useState(initial.autonomy);
   const [keyHint, setKeyHint] = useState(initial.keyHint);
+  const [baseUrl, setBaseUrl] = useState(initial.baseUrl);
   // Null means "leave the stored key alone"; a string means replace it.
   const [apiKey, setApiKey] = useState<string | null>(
     initial.keyHint ? null : ""
@@ -61,6 +63,8 @@ export function AiSettingsForm({ initial, encryptionAvailable }: Props) {
     { value: "anthropic", label: t("providerAnthropic") },
     { value: "openai", label: t("providerOpenai") },
     { value: "google", label: t("providerGoogle") },
+    { value: "xai", label: t("providerXai") },
+    { value: "local", label: t("providerLocal") },
   ];
 
   const AUTONOMY = [
@@ -81,6 +85,7 @@ export function AiSettingsForm({ initial, encryptionAvailable }: Props) {
           chatModel: chatModel.trim() || null,
           utilityModel: utilityModel.trim() || null,
           autonomy,
+          baseUrl: baseUrl.trim() || null,
           // Omit the field entirely to keep the existing key.
           ...(apiKey === null ? {} : { apiKey }),
         }),
@@ -88,7 +93,11 @@ export function AiSettingsForm({ initial, encryptionAvailable }: Props) {
       const body = await res.json();
       if (!res.ok) {
         throw new Error(
-          body.code === "no_encryption_secret" ? t("noSecret") : t("saveFailed")
+          body.code === "no_encryption_secret"
+            ? t("noSecret")
+            : body.code === "invalid_base_url"
+              ? t("baseUrlInvalid")
+              : t("saveFailed")
         );
       }
       setKeyHint(body.settings?.keyHint ?? null);
@@ -149,6 +158,23 @@ export function AiSettingsForm({ initial, encryptionAvailable }: Props) {
         <p className="text-xs text-muted-foreground">{t("providerHelp")}</p>
       </div>
 
+      {provider === "local" && (
+        <div className="space-y-2">
+          <Label htmlFor="ai-base-url">{t("baseUrlLabel")}</Label>
+          <Input
+            id="ai-base-url"
+            type="url"
+            inputMode="url"
+            autoComplete="off"
+            value={baseUrl}
+            onChange={(e) => setBaseUrl(e.target.value)}
+            placeholder={t("baseUrlPlaceholder")}
+            disabled={busy}
+          />
+          <p className="text-xs text-muted-foreground">{t("baseUrlHelp")}</p>
+        </div>
+      )}
+
       <div className="space-y-2">
         <Label htmlFor="ai-key">{t("keyLabel")}</Label>
         {apiKey === null ? (
@@ -184,7 +210,9 @@ export function AiSettingsForm({ initial, encryptionAvailable }: Props) {
             )}
           </div>
         )}
-        <p className="text-xs text-muted-foreground">{t("keyHelp")}</p>
+        <p className="text-xs text-muted-foreground">
+          {provider === "local" ? t("keyHelpLocal") : t("keyHelp")}
+        </p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">

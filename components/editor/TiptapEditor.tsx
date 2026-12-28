@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
@@ -30,6 +30,10 @@ export function TiptapEditor({
   distractionFree = false,
 }: TiptapEditorProps) {
   const t = useTranslations("editor.tiptap");
+  const onUpdateRef = useRef(onUpdate);
+  useEffect(() => {
+    onUpdateRef.current = onUpdate;
+  }, [onUpdate]);
   const extensions = useMemo(
     () => [
       // StarterKit v3 bundles Link and Underline; adding them again registers
@@ -58,7 +62,7 @@ export function TiptapEditor({
     extensions,
     content: initialContent,
     onUpdate: () => {
-      onUpdate();
+      onUpdateRef.current();
     },
     editorProps: {
       attributes: {

@@ -45,6 +45,15 @@ function toErrorCode(code: unknown): AssistantErrorCode {
     : "generic";
 }
 
+function newId(): string {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
 function bucketTokens(n: number): string {
   if (n < 1_000) return "<1k";
   if (n < 5_000) return "1k-5k";
@@ -181,12 +190,12 @@ export function useAssistantChat({
       setStatus("streaming");
 
       const userMessage: AssistantChatMessage = {
-        id: crypto.randomUUID(),
+        id: newId(),
         role: "user",
         text: trimmed,
         toolCalls: [],
       };
-      const assistantId = crypto.randomUUID();
+      const assistantId = newId();
       setMessages((prev) => [
         ...prev,
         userMessage,
@@ -255,7 +264,7 @@ export function useAssistantChat({
                 toolCalls: [
                   ...m.toolCalls,
                   {
-                    id: String(d.id ?? crypto.randomUUID()),
+                    id: String(d.id ?? newId()),
                     name: String(d.name ?? ""),
                     input: (d.input ?? undefined) as
                       | Record<string, unknown>
