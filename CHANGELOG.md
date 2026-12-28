@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.2](https://github.com/julianavellaneda/manuhaven/compare/v0.1.1...v0.1.2) (2026-12-28)
+
+
+### Bug fixes
+
+* **deps:** upgrade Next.js to 16.5.3 ([#44](https://github.com/julianavellaneda/manuhaven/issues/44)) ([52994c3](https://github.com/julianavellaneda/manuhaven/commit/52994c32bca46d263410e69c5847672311b07706))
+* **ui:** localize chapter word counts and clean up the dashboard footer ([#35](https://github.com/julianavellaneda/manuhaven/issues/35)) ([c00f5bd](https://github.com/julianavellaneda/manuhaven/commit/c00f5bd2b89e1b3ed576a21e882e550ecb63d176))
+
 ## [0.1.1](https://github.com/julianavellaneda/manuhaven/compare/v0.1.0...v0.1.1) (2026-09-28)
 
 
