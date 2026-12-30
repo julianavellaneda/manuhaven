@@ -18,7 +18,7 @@ updates:
       # react and react-dom must move together or tests fail on a version mismatch.
       react:
         patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
-      # Majors (TypeScript, ESLint, Vitest…) arrive as individual PRs instead.
+      # Majors (Vitest, jsdom…) arrive as individual PRs instead.
       dev-dependencies:
         dependency-type: development
         update-types: ["minor", "patch"]
@@ -33,6 +33,9 @@ updates:
         update-types: ["version-update:semver-major"]
       # eslint-plugin-react (via eslint-config-next) crashes on ESLint 10.
       - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+      # typescript-eslint does not support TypeScript 7.0 and fails lint.
+      - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
 
   - package-ecosystem: bun
