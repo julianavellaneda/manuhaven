@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/julianavellaneda/manuhaven/compare/v0.1.2...v0.1.3) (2026-12-30)
+
+
+### Bug fixes
+
+* **editor:** stop autosave from losing manuscript text ([#46](https://github.com/julianavellaneda/manuhaven/issues/46)) ([0903439](https://github.com/julianavellaneda/manuhaven/commit/09034393c4d6aac1779948e2d06728c2b707c634))
+
 ## [0.1.2](https://github.com/julianavellaneda/manuhaven/compare/v0.1.1...v0.1.2) (2026-12-28)
 
 
