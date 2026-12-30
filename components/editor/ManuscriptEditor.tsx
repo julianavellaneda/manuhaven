@@ -81,9 +81,10 @@ export function ManuscriptEditor({
 
   const totalWordCount = chapters.reduce((sum, ch) => sum + ch.wordCount, 0);
 
+  const mergedDoc = useMemo(() => mergeChapters(chapters), [chapters]);
   const mergedDocCharacters = useMemo(
-    () => countCharactersInNodes(mergeChapters(chapters).content),
-    [chapters]
+    () => countCharactersInNodes(mergedDoc.content),
+    [mergedDoc]
   );
   const readingMinutes = Math.max(1, Math.round(totalWordCount / 250));
 
@@ -220,7 +221,11 @@ export function ManuscriptEditor({
       <div className="flex-1 overflow-y-auto bg-card">
         {activeChapter && (
           <TiptapEditor
-            initialContent={activeChapter.content}
+            // Toggling distraction-free remounts the editor, so this has to
+            // match the current view or full-book saves drop other chapters.
+            initialContent={
+              viewMode === "fullBook" ? mergedDoc : activeChapter.content
+            }
             onUpdate={handleEditorUpdate}
             onEditorReady={handleEditorReady}
             shortcuts={shortcuts}

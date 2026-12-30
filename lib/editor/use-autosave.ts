@@ -85,6 +85,8 @@ export function useAutosave({
         setStatus("saved");
       }
     } catch {
+      // Retry this payload only if no newer edit was queued while it was in
+      // flight. Each payload is the whole manuscript, so the newer one wins.
       inFlightRef.current = false;
       attemptRef.current += 1;
       if (attemptRef.current >= maxAttempts) {
@@ -92,7 +94,7 @@ export function useAutosave({
         toast.error("Unable to save changes", {
           description: "We'll keep trying in the background.",
         });
-        pendingPayloadRef.current = payload;
+        pendingPayloadRef.current ??= payload;
         setTimeout(() => {
           attemptRef.current = 0;
           void runSaveRef.current();
@@ -100,7 +102,7 @@ export function useAutosave({
         return;
       }
       setStatus("unsaved");
-      pendingPayloadRef.current = payload;
+      pendingPayloadRef.current ??= payload;
       const delay =
         BACKOFF_MS[Math.min(attemptRef.current - 1, BACKOFF_MS.length - 1)];
       setTimeout(() => void runSaveRef.current(), delay);
